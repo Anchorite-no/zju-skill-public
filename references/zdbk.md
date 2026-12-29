@@ -31,7 +31,7 @@ zdbk
 - CLI 返回数组名为 `data.courses`，不是上游原始 `kbList`；一次读取完整结果即可。上游缺少 kbList 或节次时间解析失败时返回 BAD_RESPONSE，不当成空课表，不猜时间。
 
 - 常规选课已接入 `Xsxk`：查询、单教学班志愿提交、完整分组排序、直接退选与回查。使用方法和限制见 [选课](zdbk-selection.md)。写请求不自动重放。
-- 普通选退课写请求不自动重放，提交后回查。补退选 `xsbtx` / `N253540` 尚未实现。
+- 普通选退课写请求不自动重放，提交后回查。普通补选和审核查询见 [补选工作流](../flows/course-selection.md#4-补选申请)，命令为 `zdbk supplement`。
 
 课表 CLI 输出 courses[].name/teacher/exam/meetings，每项上课安排含 weekday（1=周一）、periods、startTime/endTime（北京时间）、location、weeks、weekPattern；同时提供完整 periodTimes、实时 currentTime/currentWeekday 和来源链接。相同课程、地点和周次规则的连续节次合并。模型据此回答课表和下节课问题，无独立 next-class 命令。协议原字段与 table/list 仅供内部 API 使用。
 

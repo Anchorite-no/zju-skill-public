@@ -3,6 +3,7 @@ import { credentials } from "../profile/profile.ts";
 import { SessionStore } from "../zjuam/session.ts";
 import { openZdbk, type Zdbk } from "./client.ts";
 import { selectionCommands } from "./selection-cli.ts";
+import { supplementCommands } from "./supplement.ts";
 import { cachedSchedule, studentInfo } from "./kbcx.ts";
 import { getExams } from "./kscx.ts";
 import { getGrades } from "./cjcx.ts";
@@ -40,6 +41,7 @@ export function createZdbkCommands(open: typeof openZdbk = openZdbk): Record<str
       }, (z, f) => findPlans(z, text(f, "year", "college", "major"))),
     }),
     selection: group("自主选课：查课程与教学班、单次选退与志愿管理", selectionCommands),
+    supplement: group("补退选申请查询与普通补选", supplementCommands),
     login: command("教务网登录（CAS 委托）并保存会话", { fresh: { description: "强制重新登录", type: "boolean" } }, async (f) => {
       const z = await open({ fresh: bool(f, "fresh") });
       try {
