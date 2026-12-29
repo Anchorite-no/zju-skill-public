@@ -97,7 +97,7 @@ CLI 将 `rejected` 作为 `REMOTE_REJECTED` 错误、`unknown` 作为 `BAD_RESPO
 
 ### 补选申请
 
-补选申请的办理步骤见 [选课工作流](../flows/course-selection.md#4-补选申请)。
+补选申请使用独立命令组 `zdbk supplement`，办理步骤见 [选课工作流](../flows/course-selection.md#4-补选申请)。先查 status 和 list，再用 sections 和 check 核对具体班次。切换登录可能导致之前的网页会话失效，避免在已填写表单后重新登录。
 
 - 可以申请容量已满的班，是否扩容及最终录取由院系处理。
 - 申请数超过名额时，培养方案要求本学期必修、毕业班、不及格重修、即将搬离紫金港等群体优先，其他学生随机选择。

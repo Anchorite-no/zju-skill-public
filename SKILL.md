@@ -15,6 +15,8 @@ description: 浙江大学校园任务工具，查询课表、成绩、作业、�
 
 ## 日常调用
 
+本科补选使用 `zdbk supplement status`、`list`、`sections --course 课程代码`、`check --course 课程代码 --section 完整班号`。按[补选工作流](flows/course-selection.md#4-补选申请)处理普通申请，用户要求网页优先时仅用技能做只读核对。
+
 | 用户目标 | 调用 |
 |---|---|
 | 查看课表、下节课或教室 | `zdbk timetable`，完整课表含起止时间、星期、周次、教室和当前北京时间，自动缓存 |
